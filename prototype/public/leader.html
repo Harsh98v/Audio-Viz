@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio-Viz leader</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="leader">
+    <div>
+      <div class="panel">
+        <h1>Audio-Viz leader</h1>
+        <div class="muted">Sync prototype. Audio stays on this computer; only the beat grid goes to the screens.</div>
+      </div>
+
+      <div class="panel">
+        <h2>Audio source</h2>
+        <div class="row">
+          <select id="source">
+            <option value="metronome">Test metronome (exact beats)</option>
+            <option value="system">System audio (share screen with audio)</option>
+            <option value="file">Audio file</option>
+            <option value="mic">Microphone</option>
+          </select>
+          <button id="startBtn" class="primary">Start</button>
+        </div>
+        <div class="row" id="bpmRow">
+          <label for="bpm">Metronome</label>
+          <input id="bpm" type="number" min="60" max="200" value="120" style="width:80px"> BPM
+          <label style="min-width:auto"><input id="click" type="checkbox" checked> click sound</label>
+        </div>
+        <div class="row" id="fileRow" hidden>
+          <input id="file" type="file" accept="audio/*">
+        </div>
+        <div class="row">
+          <label for="latency">Audio latency</label>
+          <input id="latency" type="range" min="-200" max="200" value="0" step="1" style="flex:1">
+          <span id="latencyVal" style="width:60px">0 ms</span>
+        </div>
+        <div id="srcMsg" class="muted"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Beat</h2>
+        <div class="stats">
+          <div><span>Tempo</span><b class="big" id="bpmOut">–</b></div>
+          <div><span>Confidence</span><b id="confOut">–</b></div>
+          <div><span>Clock</span><b id="clockOut">–</b></div>
+        </div>
+        <canvas id="odf" width="600" height="70" style="margin-top:10px"></canvas>
+        <div class="muted" style="font-size:12px;margin-top:4px">Onset envelope, last 2 s. Blue ticks are the beats the tracker predicts.</div>
+        <div class="meters">
+          <div><span>Bass</span><i><b id="lvB"></b></i></div>
+          <div><span>Mid</span><i><b id="lvM"></b></i></div>
+          <div><span>Treble</span><i><b id="lvT"></b></i></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Scene</h2>
+        <div class="row">
+          <select id="scene">
+            <option value="pulse">Pulse</option>
+            <option value="bands">Bands (bass, mid, treble)</option>
+            <option value="chase">Chase (one screen per beat)</option>
+            <option value="flash">Sync test (flash and clock digits)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h2>Preview</h2>
+        <canvas id="preview" width="960" height="540"></canvas>
+      </div>
+      <div class="panel urls">
+        <h2>Join from a phone, TV or laptop on the same Wi-Fi</h2>
+        <div class="join">
+          <canvas id="qr" hidden></canvas>
+          <div id="urls" class="muted">Connecting…</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Screens</h2>
+        <table>
+          <thead><tr><th>Screen</th><th>Device</th><th>Clock error bound</th><th>Ping</th><th>FPS</th><th>Missed frames</th><th>Manual offset</th></tr></thead>
+          <tbody id="screens"><tr><td colspan="7" class="muted">No screens yet.</td></tr></tbody>
+        </table>
+        <div class="muted" style="font-size:12px;margin-top:8px">
+          Clock error bound is half the best round trip: each screen's clock is within that many ms of this one.
+          It does not include display lag, which you measure with the sync test scene and a camera.
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/leader.js"></script>
+</body>
+</html>

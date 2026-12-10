@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Audio-Viz screen</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="follower">
+  <canvas id="stage"></canvas>
+
+  <div id="start">
+    <div style="font-size:22px;font-weight:600">Audio-Viz screen</div>
+    <div class="muted" id="startMsg">Syncing clock…</div>
+    <button id="go" class="primary" disabled>Join full screen</button>
+    <div class="muted" style="font-size:13px;max-width:360px">Keep this screen awake while it plays. Tap the screen at any time for settings.</div>
+  </div>
+
+  <div id="overlay" class="hidden">
+    <div class="row"><label>Name</label><input id="name" style="flex:1;background:#222842;border:1px solid #262c40;border-radius:8px;padding:6px 8px"></div>
+    <div class="row">
+      <label for="offset">Display delay</label>
+      <input id="offset" type="range" min="-150" max="150" step="1" value="0">
+      <span id="offsetVal" style="width:56px">0 ms</span>
+    </div>
+    <div class="muted" style="font-size:12px;margin:-4px 0 8px">Raise it if this screen flashes early. TVs often need 30 to 100 ms.</div>
+    <div class="row muted" id="stats" style="font-size:13px"></div>
+    <div class="row"><button id="fs">Full screen</button><button id="hide">Close</button></div>
+  </div>
+
+  <script type="module" src="/follower.js"></script>
+</body>
+</html>

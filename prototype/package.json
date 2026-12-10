@@ -1,0 +1,13 @@
+{
+  "name": "audio-viz-sync-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Browser prototype: one leader page keeps several screens in sync to the beat.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
